@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="th" data-lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Investment Explorer | สำรวจการลงทุนทองคำ</title>
+    <meta name="description" content="เว็บไซต์สำรวจการลงทุนทองคำครบวงจร ราคาทอง กราฟแนวโน้ม คำแนะนำ และเครื่องคำนวณการลงทุน">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text" data-th="Gold Explorer" data-en="Gold Explorer">Gold Explorer</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#prices" data-th="ราคาทอง" data-en="Prices">ราคาทอง</a></li>
+                <li><a href="#trends" data-th="แนวโน้ม" data-en="Trends">แนวโน้ม</a></li>
+                <li><a href="#signals" data-th="สัญญาณ" data-en="Signals">สัญญาณ</a></li>
+                <li><a href="#articles" data-th="บทความ" data-en="Articles">บทความ</a></li>
+                <li><a href="#calculator" data-th="คำนวณ" data-en="Calculator">คำนวณ</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-toggle" id="langToggle">
+                    <span class="lang-active">TH</span> / <span class="lang-inactive">EN</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Live Gold Prices -->
+    <section class="hero" id="prices">
+        <div class="hero-bg-animation"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span data-th="ราคาทองคำวันนี้" data-en="Gold Price Today">ราคาทองคำวันนี้</span>
+                </h1>
+                <p class="hero-subtitle" data-th="อัปเดต: กุมภาพันธ์ 2026" data-en="Updated: February 2026">อัปเดต: กุมภาพันธ์ 2026</p>
+            </div>
+            
+            <div class="price-cards">
+                <!-- World Price -->
+                <div class="price-card price-card-world">
+                    <div class="price-card-header">
+                        <span class="price-label" data-th="ราคาทองโลก" data-en="World Price">ราคาทองโลก</span>
+                        <span class="price-badge badge-up">+16% YTD</span>
+                    </div>
+                    <div class="price-main">
+                        <span class="price-currency">$</span>
+                        <span class="price-value" id="worldPrice">4,733</span>
+                        <span class="price-unit" data-th="/ออนซ์" data-en="/oz">/ออนซ์</span>
+                    </div>
+                    <div class="price-change positive">
+                        <span class="change-icon">▲</span>
+                        <span data-th="+8.65% จากปลายปี 2025" data-en="+8.65% from end of 2025">+8.65% จากปลายปี 2025</span>
+                    </div>
+                </div>
+
+                <!-- Thai Price -->
+                <div class="price-card price-card-thai">
+                    <div class="price-card-header">
+                        <span class="price-label" data-th="ราคาทองไทย" data-en="Thai Price">ราคาทองไทย</span>
+                        <span class="price-badge badge-up">+12% YTD</span>
+                    </div>
+                    <div class="price-main">
+                        <span class="price-currency">฿</span>
+                        <span class="price-value" id="thaiPrice">75,000</span>
+                        <span class="price-unit" data-th="/บาททองคำ" data-en="/baht gold">/บาททองคำ</span>
+                    </div>
+                    <div class="price-change positive">
+                        <span class="change-icon">▲</span>
+                        <span data-th="+8,000-9,000 บาท ตั้งแต่ต้นปี" data-en="+8,000-9,000 THB since start of year">+8,000-9,000 บาท ตั้งแต่ต้นปี</span>
+                    </div>
+                </div>
+
+                <!-- Forecast -->
+                <div class="price-card price-card-forecast">
+                    <div class="price-card-header">
+                        <span class="price-label" data-th="คาดการณ์ปี 2026" data-en="2026 Forecast">คาดการณ์ปี 2026</span>
+                        <span class="price-badge badge-forecast">🎯</span>
+                    </div>
+                    <div class="forecast-targets">
+                        <div class="target-item">
+                            <span class="target-label" data-th="เป้าหมายโลก" data-en="World Target">เป้าหมายโลก</span>
+                            <span class="target-value">$6,400</span>
+                        </div>
+                        <div class="target-item">
+                            <span class="target-label" data-th="เป้าหมายไทย" data-en="Thai Target">เป้าหมายไทย</span>
+                            <span class="target-value">฿88,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Trends Section -->
+    <section class="section trends-section" id="trends">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-icon">📈</span>
+                <span data-th="แนวโน้มราคาทองคำ" data-en="Gold Price Trends">แนวโน้มราคาทองคำ</span>
+            </h2>
+            
+            <div class="trends-grid">
+                <!-- Chart Visualization -->
+                <div class="chart-container glass-card">
+                    <div class="chart-header">
+                        <h3 data-th="กราฟราคาทอง 2025-2026" data-en="Gold Price Chart 2025-2026">กราฟราคาทอง 2025-2026</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-dot world"></span> <span data-th="โลก (USD)" data-en="World (USD)">โลก (USD)</span></span>
+                            <span class="legend-item"><span class="legend-dot thai"></span> <span data-th="ไทย (THB)" data-en="Thai (THB)">ไทย (THB)</span></span>
+                        </div>
+                    </div>
+                    <div class="chart-area" id="priceChart">
+                        <svg viewBox="0 0 800 300" class="trend-chart">
+                            <!-- Grid lines -->
+                            <defs>
+                                <linearGradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#FFD700;stop-opacity:0.3" />
+                                    <stop offset="100%" style="stop-color:#FFD700;stop-opacity:0" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Grid -->
+                            <g class="chart-grid">
+                                <line x1="50" y1="50" x2="750" y2="50" stroke="#333" stroke-dasharray="5,5"/>
+                                <line x1="50" y1="100" x2="750" y2="100" stroke="#333" stroke-dasharray="5,5"/>
+                                <line x1="50" y1="150" x2="750" y2="150" stroke="#333" stroke-dasharray="5,5"/>
+                                <line x1="50" y1="200" x2="750" y2="200" stroke="#333" stroke-dasharray="5,5"/>
+                                <line x1="50" y1="250" x2="750" y2="250" stroke="#333" stroke-dasharray="5,5"/>
+                            </g>
+                            <!-- Price line (animated) -->
+                            <path class="price-line" d="M50,220 Q150,200 250,180 T450,120 T650,80 L750,60" fill="none" stroke="#FFD700" stroke-width="3"/>
+                            <!-- Area fill -->
+                            <path class="price-area" d="M50,220 Q150,200 250,180 T450,120 T650,80 L750,60 L750,250 L50,250 Z" fill="url(#goldGradient)"/>
+                            <!-- Data points -->
+                            <circle cx="50" cy="220" r="6" fill="#FFD700" class="data-point"/>
+                            <circle cx="250" cy="180" r="6" fill="#FFD700" class="data-point"/>
+                            <circle cx="450" cy="120" r="6" fill="#FFD700" class="data-point"/>
+                            <circle cx="650" cy="80" r="6" fill="#FFD700" class="data-point"/>
+                            <circle cx="750" cy="60" r="8" fill="#FFD700" class="data-point current" stroke="#fff" stroke-width="2"/>
+                            <!-- Labels -->
+                            <text x="50" y="280" fill="#888" font-size="12">2025 Q1</text>
+                            <text x="250" y="280" fill="#888" font-size="12">Q2</text>
+                            <text x="450" y="280" fill="#888" font-size="12">Q3</text>
+                            <text x="650" y="280" fill="#888" font-size="12">Q4</text>
+                            <text x="730" y="280" fill="#FFD700" font-size="12">2026</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Factors -->
+                <div class="factors-container">
+                    <div class="factor-card glass-card bullish">
+                        <h4><span class="factor-icon">🚀</span> <span data-th="ปัจจัยหนุน (Bullish)" data-en="Bullish Factors">ปัจจัยหนุน (Bullish)</span></h4>
+                        <ul class="factor-list">
+                            <li data-th="นโยบายการค้าระหว่างประเทศสร้างความไม่แน่นอน" data-en="International trade policies create uncertainty">นโยบายการค้าระหว่างประเทศสร้างความไม่แน่นอน</li>
+                            <li data-th="ธนาคารกลางทั่วโลกเพิ่มสำรองทองคำ" data-en="Central banks worldwide increase gold reserves">ธนาคารกลางทั่วโลกเพิ่มสำรองทองคำ</li>
+                            <li data-th="ค่าเงินดอลลาร์อ่อนค่า" data-en="US Dollar weakening">ค่าเงินดอลลาร์อ่อนค่า</li>
+                            <li data-th="ความต้องการสินทรัพย์ปลอดภัย (Safe Haven)" data-en="Safe haven asset demand">ความต้องการสินทรัพย์ปลอดภัย (Safe Haven)</li>
+                        </ul>
+                    </div>
+                    <div class="factor-card glass-card bearish">
+                        <h4><span class="factor-icon">⚠️</span> <span data-th="ปัจจัยกดดัน (Bearish)" data-en="Bearish Factors">ปัจจัยกดดัน (Bearish)</span></h4>
+                        <ul class="factor-list">
+                            <li data-th="หากอัตราดอกเบี้ยปรับตัวสูงขึ้น" data-en="If interest rates rise">หากอัตราดอกเบี้ยปรับตัวสูงขึ้น</li>
+                            <li data-th="เศรษฐกิจโลกฟื้นตัวแข็งแกร่ง" data-en="Strong global economic recovery">เศรษฐกิจโลกฟื้นตัวแข็งแกร่ง</li>
+                            <li data-th="การผลิตทองคำโลกเริ่มเข้าสู่จุดอิ่มตัว" data-en="Global gold production reaching saturation">การผลิตทองคำโลกเริ่มเข้าสู่จุดอิ่มตัว</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buy/Sell Signals Section -->
+    <section class="section signals-section" id="signals">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-icon">💡</span>
+                <span data-th="คำแนะนำซื้อ/ขาย" data-en="Buy/Sell Signals">คำแนะนำซื้อ/ขาย</span>
+            </h2>
+            
+            <div class="signal-main glass-card">
+                <div class="signal-indicator">
+                    <div class="signal-gauge">
+                        <div class="gauge-fill" style="--fill: 75%"></div>
+                        <div class="gauge-pointer" style="--rotation: 135deg"></div>
+                    </div>
+                    <div class="signal-label">
+                        <span class="signal-status buy" data-th="แนะนำซื้อ" data-en="BUY Signal">แนะนำซื้อ</span>
+                        <span class="signal-strength" data-th="ความแข็งแกร่ง: สูง" data-en="Strength: High">ความแข็งแกร่ง: สูง</span>
+                    </div>
+                </div>
+                <div class="signal-reasons">
+                    <h4 data-th="เหตุผลสนับสนุน" data-en="Supporting Reasons">เหตุผลสนับสนุน</h4>
+                    <div class="reason-cards">
+                        <div class="reason-card">
+                            <span class="reason-icon">📈</span>
+                            <span data-th="แนวโน้มขาขึ้นต่อเนื่อง" data-en="Continuous upward trend">แนวโน้มขาขึ้นต่อเนื่อง</span>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-icon">🏦</span>
+                            <span data-th="ธนาคารกลางเพิ่มสำรอง" data-en="Central banks increasing reserves">ธนาคารกลางเพิ่มสำรอง</span>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-icon">🌍</span>
+                            <span data-th="ความไม่แน่นอนภูมิรัฐศาสตร์" data-en="Geopolitical uncertainty">ความไม่แน่นอนภูมิรัฐศาสตร์</span>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-icon">💰</span>
+                            <span data-th="เป้าหมายราคายังสูงกว่า" data-en="Price target still higher">เป้าหมายราคายังสูงกว่า</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="strategy-cards">
+                <div class="strategy-card glass-card beginner">
+                    <div class="strategy-header">
+                        <span class="strategy-badge" data-th="มือใหม่" data-en="Beginner">มือใหม่</span>
+                        <h4 data-th="กลยุทธ์สำหรับมือใหม่" data-en="Strategy for Beginners">กลยุทธ์สำหรับมือใหม่</h4>
+                    </div>
+                    <ul class="strategy-list">
+                        <li data-th="เริ่มจากกองทุนรวมทองคำ (ขั้นต่ำ 3,000 บาท)" data-en="Start with gold mutual funds (min. 3,000 THB)">เริ่มจากกองทุนรวมทองคำ (ขั้นต่ำ 3,000 บาท)</li>
+                        <li data-th="ใช้กลยุทธ์ทยอยซื้อ (DCA) เพื่อเฉลี่ยต้นทุน" data-en="Use DCA strategy to average cost">ใช้กลยุทธ์ทยอยซื้อ (DCA) เพื่อเฉลี่ยต้นทุน</li>
+                        <li data-th="ลงทุน 10-15% ของพอร์ต" data-en="Invest 10-15% of portfolio">ลงทุน 10-15% ของพอร์ต</li>
+                    </ul>
+                </div>
+                <div class="strategy-card glass-card pro">
+                    <div class="strategy-header">
+                        <span class="strategy-badge" data-th="มืออาชีพ" data-en="Professional">มืออาชีพ</span>
+                        <h4 data-th="กลยุทธ์สำหรับมืออาชีพ" data-en="Strategy for Professionals">กลยุทธ์สำหรับมืออาชีพ</h4>
+                    </div>
+                    <ul class="strategy-list">
+                        <li data-th="พิจารณา Gold Futures สำหรับ Leverage" data-en="Consider Gold Futures for leverage">พิจารณา Gold Futures สำหรับ Leverage</li>
+                        <li data-th="ซื้อทองคำแท่งเพื่อประโยชน์ทางภาษี" data-en="Buy gold bars for tax benefits">ซื้อทองคำแท่งเพื่อประโยชน์ทางภาษี</li>
+                        <li data-th="กระจายระหว่างทองไทย 96.5% และโลก 99.99%" data-en="Diversify between Thai 96.5% and global 99.99%">กระจายระหว่างทองไทย 96.5% และโลก 99.99%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="section articles-section" id="articles">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-icon">📚</span>
+                <span data-th="บทความความรู้" data-en="Educational Articles">บทความความรู้</span>
+            </h2>
+            
+            <div class="articles-grid">
+                <!-- Article 1: Investment Methods -->
+                <article class="article-card glass-card">
+                    <div class="article-icon">🪙</div>
+                    <h3 data-th="5 วิธีลงทุนทองคำ" data-en="5 Ways to Invest in Gold">5 วิธีลงทุนทองคำ</h3>
+                    <div class="article-content">
+                        <div class="method-item">
+                            <span class="method-num">1</span>
+                            <div>
+                                <strong data-th="ทองคำจริง" data-en="Physical Gold">ทองคำจริง</strong>
+                                <p data-th="ทองแท่ง 96.5% หรือ 99.99%, ได้ยกเว้นภาษี" data-en="Gold bars 96.5% or 99.99%, tax exempt">ทองแท่ง 96.5% หรือ 99.99%, ได้ยกเว้นภาษี</p>
+                            </div>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-num">2</span>
+                            <div>
+                                <strong data-th="กองทุนรวมทองคำ" data-en="Gold Mutual Funds">กองทุนรวมทองคำ</strong>
+                                <p data-th="เริ่มต้น 3,000 บาท, บริหารง่าย" data-en="Start at 3,000 THB, easy management">เริ่มต้น 3,000 บาท, บริหารง่าย</p>
+                            </div>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-num">3</span>
+                            <div>
+                                <strong data-th="Gold Futures (TFEX)" data-en="Gold Futures (TFEX)">Gold Futures (TFEX)</strong>
+                                <p data-th="Leverage สูง, ซื้อขาย 24 ชม." data-en="High leverage, 24hr trading">Leverage สูง, ซื้อขาย 24 ชม.</p>
+                            </div>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-num">4</span>
+                            <div>
+                                <strong data-th="ทองคำออนไลน์" data-en="Digital Gold">ทองคำออนไลน์</strong>
+                                <p data-th="GOLD NOW, MTS Gold - ทยอยซื้อได้" data-en="GOLD NOW, MTS Gold - can buy gradually">GOLD NOW, MTS Gold - ทยอยซื้อได้</p>
+                            </div>
+                        </div>
+                        <div class="method-item">
+                            <span class="method-num">5</span>
+                            <div>
+                                <strong data-th="Forex Gold (XAU/USD)" data-en="Forex Gold (XAU/USD)">Forex Gold (XAU/USD)</strong>
+                                <p data-th="ความเสี่ยงสูงมาก, สำหรับผู้มีประสบการณ์" data-en="Very high risk, for experienced traders">ความเสี่ยงสูงมาก, สำหรับผู้มีประสบการณ์</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 2: Tax Info -->
+                <article class="article-card glass-card">
+                    <div class="article-icon">📋</div>
+                    <h3 data-th="ภาษีการลงทุนทองคำ" data-en="Gold Investment Taxes">ภาษีการลงทุนทองคำ</h3>
+                    <div class="article-content">
+                        <div class="tax-status exempt">
+                            <span class="tax-icon">✅</span>
+                            <div>
+                                <strong data-th="ยกเว้นภาษี" data-en="Tax Exempt">ยกเว้นภาษี</strong>
+                                <ul>
+                                    <li data-th="ทองคำแท่ง (บุคคลธรรมดา)" data-en="Gold bars (individual)">ทองคำแท่ง (บุคคลธรรมดา)</li>
+                                    <li data-th="ทองรูปพรรณ" data-en="Gold jewelry">ทองรูปพรรณ</li>
+                                    <li data-th="ทอง 96.5%+ ได้ยกเว้น VAT" data-en="96.5%+ gold VAT exempt">ทอง 96.5%+ ได้ยกเว้น VAT</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="tax-status taxable">
+                            <span class="tax-icon">💰</span>
+                            <div>
+                                <strong data-th="ต้องเสียภาษี" data-en="Taxable">ต้องเสียภาษี</strong>
+                                <ul>
+                                    <li data-th="Gold Futures (TFEX)" data-en="Gold Futures (TFEX)">Gold Futures (TFEX)</li>
+                                    <li data-th="Forex Gold (XAU/USD)" data-en="Forex Gold (XAU/USD)">Forex Gold (XAU/USD)</li>
+                                    <li data-th="ทองคำดิจิทัล" data-en="Digital Gold">ทองคำดิจิทัล</li>
+                                    <li data-th="กองทุนรวมทองคำ" data-en="Gold Mutual Funds">กองทุนรวมทองคำ</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 3: Top Shops -->
+                <article class="article-card glass-card">
+                    <div class="article-icon">🏪</div>
+                    <h3 data-th="ร้านทอง Top 5" data-en="Top 5 Gold Shops">ร้านทอง Top 5</h3>
+                    <div class="article-content shops-list">
+                        <div class="shop-item">
+                            <span class="shop-rank">1</span>
+                            <div>
+                                <strong>ฮั่วเซ่งเฮง</strong>
+                                <span class="shop-feature" data-th="แอป GOLD NOW, 70+ ปี" data-en="GOLD NOW app, 70+ years">แอป GOLD NOW, 70+ ปี</span>
+                            </div>
+                        </div>
+                        <div class="shop-item">
+                            <span class="shop-rank">2</span>
+                            <div>
+                                <strong data-th="เยาวราชกรุงเทพ" data-en="Yaowarat Bangkok">เยาวราชกรุงเทพ</strong>
+                                <span class="shop-feature" data-th="350+ สาขา มากที่สุด" data-en="350+ branches, most branches">350+ สาขา มากที่สุด</span>
+                            </div>
+                        </div>
+                        <div class="shop-item">
+                            <span class="shop-rank">3</span>
+                            <div>
+                                <strong data-th="ออโรร่า (Aurora)" data-en="Aurora">ออโรร่า (Aurora)</strong>
+                                <span class="shop-feature" data-th="200+ สาขา, ทองรูปพรรณ" data-en="200+ branches, jewelry">200+ สาขา, ทองรูปพรรณ</span>
+                            </div>
+                        </div>
+                        <div class="shop-item">
+                            <span class="shop-rank">4</span>
+                            <div>
+                                <strong data-th="ออสสิริส (Ausiris)" data-en="Ausiris">ออสสิริส (Ausiris)</strong>
+                                <span class="shop-feature" data-th="ซื้อขาย 24 ชม. ออนไลน์" data-en="24hr online trading">ซื้อขาย 24 ชม. ออนไลน์</span>
+                            </div>
+                        </div>
+                        <div class="shop-item">
+                            <span class="shop-rank">5</span>
+                            <div>
+                                <strong data-th="แม่ทองสุก (MTS)" data-en="MTS Gold">แม่ทองสุก (MTS)</strong>
+                                <span class="shop-feature" data-th="แพลตฟอร์ม MTS Gold" data-en="MTS Gold platform">แพลตฟอร์ม MTS Gold</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="section calculator-section" id="calculator">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-icon">🧮</span>
+                <span data-th="เครื่องคำนวณสัดส่วนพอร์ต" data-en="Portfolio Calculator">เครื่องคำนวณสัดส่วนพอร์ต</span>
+            </h2>
+            
+            <div class="calculator-container glass-card">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label data-th="งบประมาณทั้งหมด (บาท)" data-en="Total Budget (THB)">งบประมาณทั้งหมด (บาท)</label>
+                        <input type="number" id="totalBudget" value="100000" min="1000" step="1000">
+                    </div>
+                    <div class="input-group">
+                        <label data-th="ระดับความเสี่ยง" data-en="Risk Level">ระดับความเสี่ยง</label>
+                        <div class="risk-options">
+                            <button class="risk-btn active" data-risk="conservative" data-th="เสี่ยงต่ำ" data-en="Conservative">เสี่ยงต่ำ</button>
+                            <button class="risk-btn" data-risk="balanced" data-th="สมดุล" data-en="Balanced">สมดุล</button>
+                            <button class="risk-btn" data-risk="aggressive" data-th="เสี่ยงสูง" data-en="Aggressive">เสี่ยงสูง</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="calc-results">
+                    <div class="result-chart">
+                        <svg viewBox="0 0 200 200" class="pie-chart">
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#333" stroke-width="40"/>
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#FFD700" stroke-width="40" 
+                                    stroke-dasharray="calc(var(--gold-pct) * 5.02) 502" 
+                                    transform="rotate(-90 100 100)" class="gold-segment"/>
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#4CAF50" stroke-width="40" 
+                                    stroke-dasharray="calc(var(--other-pct) * 5.02) 502" 
+                                    stroke-dashoffset="calc(-1 * var(--gold-pct) * 5.02)"
+                                    transform="rotate(-90 100 100)" class="other-segment"/>
+                        </svg>
+                        <div class="chart-center">
+                            <span class="gold-pct" id="goldPctDisplay">15%</span>
+                            <span data-th="ทองคำ" data-en="Gold">ทองคำ</span>
+                        </div>
+                    </div>
+                    <div class="result-details">
+                        <div class="result-item gold">
+                            <span class="result-label" data-th="ลงทุนทองคำ" data-en="Gold Investment">ลงทุนทองคำ</span>
+                            <span class="result-value" id="goldAmount">฿15,000</span>
+                        </div>
+                        <div class="result-item other">
+                            <span class="result-label" data-th="สินทรัพย์อื่น" data-en="Other Assets">สินทรัพย์อื่น</span>
+                            <span class="result-value" id="otherAmount">฿85,000</span>
+                        </div>
+                        <div class="result-recommendation">
+                            <strong data-th="คำแนะนำ:" data-en="Recommendation:">คำแนะนำ:</strong>
+                            <p id="recommendation" data-th="เหมาะกับคนที่ต้องการรักษามูลค่าเงิน ลงทุนทองคำ 15-20% ของพอร์ต" data-en="Suitable for wealth preservation. Invest 15-20% of portfolio in gold.">เหมาะกับคนที่ต้องการรักษามูลค่าเงิน ลงทุนทองคำ 15-20% ของพอร์ต</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">📊</span>
+                    <span>Gold Investment Explorer</span>
+                </div>
+                <p class="footer-disclaimer" data-th="ข้อมูลนี้รวบรวมเพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำในการลงทุน" data-en="This information is for educational purposes only, not investment advice.">ข้อมูลนี้รวบรวมเพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำในการลงทุน</p>
+                <p class="footer-source" data-th="แหล่งข้อมูล: Bangkok Golds, สมาคมค้าทองคำ, MTS Gold, บัวหลวง" data-en="Sources: Bangkok Golds, Gold Traders Association, MTS Gold, Bualuang">แหล่งข้อมูล: Bangkok Golds, สมาคมค้าทองคำ, MTS Gold, บัวหลวง</p>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Gold Investment Explorer. <span data-th="สร้างด้วย" data-en="Built with">สร้างด้วย</span> ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
